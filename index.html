@@ -62,10 +62,19 @@ footer{padding:1.25rem;border-top:1px solid #b5957580;font-size:.82rem}
 .result .hint{margin-bottom:0}.result input{max-width:100%}
 @media(max-width:550px){.extra-fields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.envelope .insert{transition:none}#invite.revealed .hero>div,#invite.revealed .hero>p,#invite.revealed .hero>h1{animation:none}}
+
+.studio{padding-top:1rem}
+.studio-header{background:radial-gradient(ellipse at top,#782a40,#40121f 72%);border:5px double #a47351;color:var(--paper);padding:1.45rem 1rem;border-radius:4px}
+.studio-header h1{font-size:clamp(1.9rem,5.6vw,3.15rem);margin:.3rem 0}
+.studio-header p:not(.lettering){font-size:.9rem;margin:.6rem 0 .25rem}
+.studio-header .light-link{font-size:.82rem}
+.studio form{margin:1.2rem auto;row-gap:.9rem}
+.studio .make-link{background:var(--wine);font-size:1rem;min-height:50px}
+@media(max-width:550px){.studio{padding-inline:.85rem}.studio-header{padding-block:.9rem}.studio-header .lettering{margin:.2rem auto}.studio-header h1{font-size:1.85rem}}
 </style>
 </head>
 <body>
-<div id="cover" class="cover">
+<div id="cover" class="cover" hidden>
   <div class="cover-content">
     <div class="lettering">You are cordially invited</div>
     <h1 id="cover-title">An evening <em>after hours</em></h1>
@@ -135,9 +144,12 @@ footer{padding:1.25rem;border-top:1px solid #b5957580;font-size:.82rem}
   </form>
 </dialog>
 <main class="studio" id="studio" hidden>
-  <a href="./">← View sample invitation</a>
-  <h1>Personalize your invitation</h1>
-  <p>Add your celebration details and create a link to share with guests.</p>
+  <header class="studio-header">
+    <p class="lettering">Kynoraa · After Hours</p>
+    <h1>Create your birthday invitation</h1>
+    <p>Enter the name, date, time and venue to get a link for your guests.</p>
+    <a class="light-link" href="?demo=1">See a sample invitation</a>
+  </header>
   <form id="editor">
     <label>Guest of honor <input name="name" required maxlength="70"></label>
     <label>Milestone or occasion <input name="occasion" maxlength="75" placeholder="Birthday celebration"></label>
@@ -164,7 +176,7 @@ footer{padding:1.25rem;border-top:1px solid #b5957580;font-size:.82rem}
       </div>
     </details>
     <p class="hint wide">Anyone with your guest link can read the event details. Put guest contact details and responses in your RSVP provider. Save your edit link somewhere you can find it again.</p>
-    <button class="btn wide" type="submit">Create guest link</button>
+    <button class="btn wide make-link" type="submit">Create guest link</button>
   </form>
   <p id="edit-error" role="alert"></p>
   <div id="result" class="result" hidden>
@@ -184,8 +196,9 @@ const sample = {
   notes: 'Dinner, a birthday toast, and dancing to follow.'
 };
 const byId = id => document.getElementById(id);
-const editing = new URLSearchParams(location.search).get('edit') === '1';
+const options = new URLSearchParams(location.search);
 const hash = location.hash;
+const editing = options.get('edit') === '1' || (!hash.startsWith('#invite=') && options.get('demo') !== '1');
 const limits = {name:70,occasion:75,start:25,end:25,venue:100,address:180,attire:150,deadline:10,rsvp:400,music:400,gifts:400,photo:400,intro:350,notes:350};
 const urlKeys = ['rsvp', 'music', 'gifts', 'photo'];
 
@@ -290,6 +303,7 @@ function defaultEnd(start) {
   return end.toISOString().slice(0,16) + start.slice(16);
 }
 function setupEditor(data) {
+  document.title = 'Create your birthday invitation | Kynoraa';
   byId('cover').hidden = true;
   byId('studio').hidden = false;
   const editor = byId('editor');
@@ -524,10 +538,13 @@ if (hash.startsWith('#invite=')) {
 if (editing) {
   setupEditor(data);
   if (error) byId('edit-error').textContent = error;
-} else if (error) {
-  byId('cover').querySelector('div').textContent = error;
 } else {
-  setupGuest(data, data === sample);
+  byId('cover').hidden = false;
+  if (error) {
+    byId('cover').querySelector('div').textContent = error;
+  } else {
+    setupGuest(data, data === sample);
+  }
 }
 </script>
 </body>
