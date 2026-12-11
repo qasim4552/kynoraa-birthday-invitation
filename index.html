@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#40121f">
+<meta property="og:title" content="You’re invited · After Hours by Kynoraa">
+<meta property="og:description" content="Open your invitation to see the celebration details.">
+<meta name="referrer" content="no-referrer">
 <title>After Hours · Kynoraa</title>
 <style>
 :root{--ink:#40121f;--wine:#591a2c;--gold:#edcb8d;--paper:#f8eddd;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,sans-serif;color-scheme:light}
@@ -38,15 +41,37 @@ footer{padding:1.25rem;border-top:1px solid #b5957580;font-size:.82rem}
 .studio{max-width:720px;padding:2rem 1.25rem;margin:auto}.studio h1{font:normal 3rem var(--serif);margin:.3em}.studio form{text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem auto}.studio label{display:grid;align-content:start;gap:.35rem;font-weight:650;font-size:.85rem}.studio input,.studio textarea{min-width:0;width:100%;padding:.65rem;border:1px solid #aa8875;border-radius:3px;background:#fffaf2;color:var(--ink)}.studio textarea{resize:vertical}.wide{grid-column:1/-1}.hint{font-weight:400;color:#553c3c;font-size:.82rem;line-height:1.55}.studio output{display:block;margin-top:1rem}.result{padding:1rem;border:1px solid #aa8875}.result input{margin-top:.4rem}
 @media(max-width:550px){.grid,.studio form{grid-template-columns:1fr}.cover a{position:static;display:inline-block;margin-top:.8rem}.hero{padding-top:3.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.envelope:after,.seal{transition:none}}
+
+.cover{overflow:hidden;background:radial-gradient(ellipse at 48% 38%,#852e43,#481222 53%,#210a14 96%)}
+.cover:before{inset:clamp(12px,3vw,30px);border-color:#edcb8d88;box-shadow:inset 0 0 0 5px #290b1655,inset 0 0 0 6px #edcb8d33}
+.cover:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(116deg,transparent 0 3px,#fbd0c205 4px 5px)}
+.cover-content{padding-block:1.5rem;max-width:100%;min-width:0}
+.cover-date{color:var(--gold);font:.95rem var(--serif);letter-spacing:.06em;margin:1rem 0}
+.cover .envelope{margin-top:1.8rem;filter:drop-shadow(0 14px 20px #26091488)}
+.envelope .insert{position:absolute;z-index:-1;inset:10% 10% 14%;background:var(--paper);color:var(--ink);display:grid;place-items:center;border:4px double #b88c52;font:italic clamp(1.6rem,8vw,3.4rem) var(--serif);opacity:0;transition:transform .5s ease,opacity .25s}
+.envelope.open .insert{opacity:1;transform:translateY(-52%)}
+.cover .open-label{padding:.7rem 1.35rem;border:1px solid #edcb8d88;text-decoration:none;letter-spacing:.05em}
+.hero-date{color:var(--gold);font:1.1rem var(--serif);letter-spacing:.05em}
+.hero-venue{overflow-wrap:anywhere;font-size:.9rem;margin:.5rem auto;max-width:34rem}
+.hero .star{width:min(230px,80%);margin:1rem auto;display:flex;align-items:center;gap:1rem;justify-content:center}
+.hero .star:before,.hero .star:after{content:"";flex:1;height:1px;background:#edcb8d88}
+#invite.revealed .hero>div,#invite.revealed .hero>p,#invite.revealed .hero>h1{animation:arrive .7s ease-out both}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.studio select{min-width:0;width:100%;padding:.65rem;border:1px solid #aa8875;border-radius:3px;background:#fffaf2;color:var(--ink);font:inherit}
+.studio details{border-top:1px solid #b5957580;padding-top:.8rem}.studio summary{cursor:pointer;font-weight:650}.extra-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-block:1rem}
+.result .hint{margin-bottom:0}.result input{max-width:100%}
+@media(max-width:550px){.extra-fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.envelope .insert{transition:none}#invite.revealed .hero>div,#invite.revealed .hero>p,#invite.revealed .hero>h1{animation:none}}
 </style>
 </head>
 <body>
 <div id="cover" class="cover">
-  <div>
+  <div class="cover-content">
     <div class="lettering">You are cordially invited</div>
-    <h1>An evening <em>after hours</em></h1>
-    <button id="envelope" class="envelope" type="button" aria-label="Open invitation"><span class="seal" aria-hidden="true">K</span></button>
-    <button id="open-text" class="light-link" type="button">Open invitation</button>
+    <h1 id="cover-title">An evening <em>after hours</em></h1>
+    <p id="cover-date" class="cover-date" hidden></p>
+    <button id="envelope" class="envelope" type="button" aria-label="Open invitation"><span class="insert" id="insert" aria-hidden="true">K</span><span id="seal" class="seal" aria-hidden="true">K</span></button>
+    <button id="open-text" class="light-link open-label" type="button">Open invitation</button>
     <a class="light-link demo-only" href="?edit=1">Personalize this invite</a>
   </div>
 </div>
@@ -56,9 +81,11 @@ footer{padding:1.25rem;border-top:1px solid #b5957580;font-size:.82rem}
     <div class="star" aria-hidden="true">✦</div>
     <h1 id="headline" tabindex="-1"></h1>
     <img id="photo" class="hero-photo" alt="" referrerpolicy="no-referrer" hidden>
+    <p id="hero-date" class="hero-date"></p>
+    <p id="hero-venue" class="hero-venue"></p>
     <p id="intro" class="intro"></p>
     <div class="actions">
-      <a class="btn" href="#rsvp">RSVP</a>
+      <button class="btn" id="rsvp-cta" type="button">RSVP</button>
       <a class="btn secondary" id="music-link" hidden target="_blank" rel="noopener noreferrer">Open playlist</a>
       <button class="btn secondary" id="music-demo" type="button" hidden>Play music</button>
     </div>
@@ -90,7 +117,7 @@ footer{padding:1.25rem;border-top:1px solid #b5957580;font-size:.82rem}
     <p id="elapsed" hidden>The celebration is underway or has passed.</p>
   </section>
   <section id="rsvp" aria-labelledby="rsvp-title">
-    <h2 id="rsvp-title">Will you join us?</h2>
+    <h2 id="rsvp-title" tabindex="-1">Will you join us?</h2>
     <p id="deadline"></p>
     <p class="hint" id="rsvp-hint" hidden></p>
     <a class="btn" id="reply" hidden rel="noopener noreferrer" target="_blank">Reply to the host</a>
@@ -113,28 +140,38 @@ footer{padding:1.25rem;border-top:1px solid #b5957580;font-size:.82rem}
   <p>Add your celebration details and create a link to share with guests.</p>
   <form id="editor">
     <label>Guest of honor <input name="name" required maxlength="70"></label>
-    <label>Milestone or occasion <input name="occasion" required maxlength="75"></label>
-    <label>Start, including UTC offset <input name="start" required type="text" maxlength="25" placeholder="2027-04-17T19:00-04:00"></label>
-    <label>End, including UTC offset <input name="end" required type="text" maxlength="25" placeholder="2027-04-17T23:00-04:00"></label>
-    <p class="hint wide">Use YYYY-MM-DDTHH:MM±HH:MM. For example, New York uses −04:00 during daylight saving time. Enter an ASCII hyphen in the field.</p>
+    <label>Milestone or occasion <input name="occasion" maxlength="75" placeholder="Birthday celebration"></label>
+    <label>Event date <input name="eventDate" type="date" required></label>
+    <label>Start time <input name="eventTime" type="time" required></label>
+    <label class="wide">Event time zone <select name="offset" required><option value="local">This device’s local time</option></select><span class="hint">Choose the venue’s UTC offset if the event is in a different time zone.</span></label>
     <label>Venue <input name="venue" required maxlength="100"></label>
-    <label>Address <input name="address" required maxlength="180"></label>
-    <label>Dress code <input name="attire" maxlength="150"></label>
-    <label>RSVP deadline <input name="deadline" type="date"></label>
-    <label class="wide">Published RSVP form URL <input name="rsvp" type="url" maxlength="400" required placeholder="https://forms.gle/…"><span class="hint">Use your own Google Form or another hosted form. Track replies in that service. Test the guest link in a private browser window.</span></label>
-    <label>Playlist URL <input name="music" type="url" maxlength="400"></label>
-    <label>Wishlist URL <input name="gifts" type="url" maxlength="400"></label>
-    <label class="wide">Public photo URL <input name="photo" type="url" maxlength="400"></label>
-    <label class="wide">Invitation message <textarea name="intro" rows="3" maxlength="350"></textarea></label>
-    <label class="wide">Guest notes <textarea name="notes" rows="3" maxlength="350"></textarea></label>
+    <label>Street address or city <input name="address" maxlength="180"></label>
+    <details class="wide">
+      <summary>Optional details, RSVP and photos</summary>
+      <div class="extra-fields">
+        <label>End date <input name="endDate" type="date"></label>
+        <label>End time <input name="endTime" type="time"></label>
+        <label class="wide">End time zone or UTC offset <select name="endOffset"><option value="same">Same as the event time zone</option></select></label>
+        <p class="hint wide">Leave the end date and time blank for a four-hour calendar event.</p>
+        <label>Dress code <input name="attire" maxlength="150"></label>
+        <label>RSVP deadline <input name="deadline" type="date"></label>
+        <label class="wide">Published RSVP form URL <input name="rsvp" type="url" maxlength="400" placeholder="https://forms.gle/…"><span class="hint">Add a guest-facing form link to collect and track replies.</span></label>
+        <label>Playlist URL <input name="music" type="url" maxlength="400"></label>
+        <label>Wishlist URL <input name="gifts" type="url" maxlength="400"></label>
+        <label class="wide">Public photo URL <input name="photo" type="url" maxlength="400"></label>
+        <label class="wide">Invitation message <textarea name="intro" rows="3" maxlength="350"></textarea></label>
+        <label class="wide">Guest notes <textarea name="notes" rows="3" maxlength="350"></textarea></label>
+      </div>
+    </details>
     <p class="hint wide">Anyone with your guest link can read the event details. Put guest contact details and responses in your RSVP provider. Save your edit link somewhere you can find it again.</p>
     <button class="btn wide" type="submit">Create guest link</button>
   </form>
   <p id="edit-error" role="alert"></p>
   <div id="result" class="result" hidden>
+    <h2>Your invitation is ready</h2>
     <label for="guest-url">Guest link</label><input id="guest-url" readonly>
-    <div class="actions"><button id="copy" type="button" class="btn">Copy guest link</button><a id="preview" class="btn" target="_blank" rel="noopener">Open guest preview</a><a id="edit-url" class="btn">Reopen these edits</a></div>
-    <output id="status"></output>
+    <div class="actions"><button id="copy" type="button" class="btn">Copy guest link</button><a id="preview" class="btn" target="_blank" rel="noopener">Open guest preview</a><a id="whatsapp" class="btn" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><button id="share" class="btn" type="button" hidden>Share…</button><a id="edit-url" class="btn">Save edit link</a></div>
+    <output id="status" aria-live="polite"></output>
   </div>
 </main>
 <script>
@@ -169,7 +206,8 @@ function validate(data) {
     if (typeof data[key] !== 'string' || data[key].length > limit) throw Error('An invitation field is missing or too long.');
     clean[key] = data[key].trim();
   }
-  if (!['name','occasion','venue','address','rsvp'].every(key => clean[key])) throw Error('Complete all required fields.');
+  if (!clean.name || !clean.venue) throw Error('Enter the guest of honor and venue.');
+  clean.occasion ||= 'Birthday celebration';
   if (!validTime(clean.start) || !validTime(clean.end) || Date.parse(clean.end) <= Date.parse(clean.start)) {
     throw Error('Enter valid start and end times with UTC offsets. The end must be after the start.');
   }
@@ -219,22 +257,93 @@ function foldCalendarLine(line) {
   }
   return result;
 }
+function offsetText(minutes) {
+  const absolute = Math.abs(minutes);
+  return (minutes < 0 ? '-' : '+') + String(Math.floor(absolute / 60)).padStart(2, '0') + ':' + String(absolute % 60).padStart(2, '0');
+}
+function eventTime(date, time, offset) {
+  if (!validDate(date) || !/^\d{2}:\d{2}$/.test(time)) throw Error('Choose a valid date and time.');
+  const wall = date + 'T' + time;
+  if (offset !== 'local') return wall + offset;
+  const local = new Date(wall);
+  const utcAdjusted = new Date(+local - local.getTimezoneOffset() * 60000);
+  if (!Number.isFinite(+local) || utcAdjusted.toISOString().slice(0,16) !== wall) {
+    throw Error('That time is unavailable in the local time zone. Choose another time or an explicit UTC offset.');
+  }
+  return wall + offsetText(-local.getTimezoneOffset());
+}
+function populateOffsets(select, existing) {
+  const minutes = Array.from({length:105}, (_, index) => (index - 48) * 15);
+  for (const value of existing) {
+    const [hours, remainder] = value.slice(1).split(':').map(Number);
+    const offset = (hours * 60 + remainder) * (value.startsWith('-') ? -1 : 1);
+    if (Number.isFinite(offset) && !minutes.includes(offset)) minutes.push(offset);
+  }
+  minutes.sort((a,b) => a-b).forEach(value => {
+    const label = offsetText(value);
+    select.add(new Option('UTC' + label, label));
+  });
+  if (existing.includes('-00:00')) select.add(new Option('UTC-00:00', '-00:00'));
+}
+function defaultEnd(start) {
+  const end = new Date(Date.parse(start.slice(0,16) + 'Z') + 4 * 3600000);
+  return end.toISOString().slice(0,16) + start.slice(16);
+}
 function setupEditor(data) {
   byId('cover').hidden = true;
   byId('studio').hidden = false;
   const editor = byId('editor');
-  for (const key of Object.keys(limits)) editor.elements.namedItem(key).value = data[key];
+  const fields = editor.elements;
+  const editingExisting = data !== sample;
+  if (editingExisting) {
+    for (const key of Object.keys(limits)) {
+      const field = fields.namedItem(key);
+      if (field) field.value = data[key];
+    }
+  }
+  populateOffsets(fields.namedItem('offset'), editingExisting ? [data.start.slice(16)] : []);
+  populateOffsets(fields.namedItem('endOffset'), editingExisting ? [data.end.slice(16)] : []);
+  if (editingExisting) {
+    fields.namedItem('eventDate').value = data.start.slice(0,10);
+    fields.namedItem('eventTime').value = data.start.slice(11,16);
+    fields.namedItem('offset').value = data.start.slice(16);
+    if (data.end !== defaultEnd(data.start)) {
+      fields.namedItem('endDate').value = data.end.slice(0,10);
+      fields.namedItem('endTime').value = data.end.slice(11,16);
+      fields.namedItem('endOffset').value = data.end.slice(16);
+    }
+  }
+  const shareButton = byId('share');
+  shareButton.hidden = typeof navigator.share !== 'function';
+  shareButton.addEventListener('click', async () => {
+    try {
+      await navigator.share({title:'You’re invited!',url:byId('guest-url').value});
+    } catch (error) {
+      if (error.name !== 'AbortError') byId('status').textContent = 'Use Copy guest link to share your invitation.';
+    }
+  });
   editor.addEventListener('input', () => { byId('result').hidden = true; byId('edit-error').textContent = ''; });
   editor.addEventListener('submit', event => {
     event.preventDefault();
     try {
-      const config = validate(Object.fromEntries(new FormData(editor)));
+      const values = Object.fromEntries(new FormData(editor));
+      const start = eventTime(values.eventDate, values.eventTime, values.offset);
+      let end;
+      if (values.endDate || values.endTime) {
+        if (!values.endTime) throw Error('Choose an end time or clear the optional end date.');
+        const offset = values.endOffset === 'same' ? values.offset : values.endOffset;
+        end = eventTime(values.endDate || values.eventDate, values.endTime, offset);
+      } else {
+        end = defaultEnd(start);
+      }
+      const config = validate({...values,start,end});
       const fragment = '#invite=' + encode(config);
       const guest = new URL(location.href);
       guest.search = '';
       guest.hash = fragment;
       byId('guest-url').value = guest.href;
       byId('preview').href = guest.href;
+      byId('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent('You’re invited! Open your invitation: ' + guest.href);
       byId('edit-url').href = '?edit=1' + fragment;
       history.replaceState(null, '', '?edit=1' + fragment);
       byId('result').hidden = false;
@@ -261,6 +370,25 @@ function setupGuest(data, demo) {
   const title = data.name + ' · ' + data.occasion;
   document.title = title + ' | Kynoraa';
   const headline = byId('headline');
+  const date = displayDate(data.start.slice(0,10));
+  byId('hero-date').textContent = date;
+  byId('hero-venue').textContent = displayTime(data.start) + ' · ' + data.venue;
+  if (!demo) {
+    const guestName = document.createElement('em');
+    guestName.textContent = data.name;
+    byId('cover-title').replaceChildren(guestName);
+    byId('cover-date').textContent = data.occasion + ' · ' + date;
+    byId('cover-date').hidden = false;
+    const initial = Array.from(data.name)[0].toLocaleUpperCase();
+    byId('seal').textContent = initial;
+    byId('insert').textContent = initial;
+  }
+  byId('rsvp').hidden = !demo && !data.rsvp;
+  byId('rsvp-cta').hidden = !demo && !data.rsvp;
+  byId('rsvp-cta').addEventListener('click', () => {
+    byId('rsvp-title').focus({preventScroll:true});
+    byId('rsvp').scrollIntoView();
+  });
   const occasion = document.createElement('em');
   occasion.textContent = data.occasion;
   headline.replaceChildren(data.name, document.createElement('br'), occasion);
@@ -282,7 +410,7 @@ function setupGuest(data, demo) {
     byId('photo').src = data.photo;
   }
   if (!demo) document.querySelectorAll('.demo-only').forEach(el => { el.hidden = true; });
-  const place = data.venue + ', ' + data.address;
+  const place = [data.venue,data.address].filter(Boolean).join(', ');
   const dates = icalTime(data.start) + '/' + icalTime(data.end);
   byId('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(demo ? 'New York, NY' : place);
   byId('google').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({action:'TEMPLATE',text:title,dates,location:place,details:data.intro});
@@ -314,6 +442,7 @@ function setupGuest(data, demo) {
     setTimeout(() => {
       byId('cover').hidden = true;
       byId('invite').hidden = false;
+      byId('invite').classList.add('revealed');
       window.scrollTo(0, 0);
       headline.focus({preventScroll:true});
       if (tick()) {
