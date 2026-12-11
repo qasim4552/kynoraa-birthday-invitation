@@ -5,10 +5,10 @@ An original burgundy-and-champagne birthday invitation for any milestone. The st
 ## Preview and personalize
 
 1. Open the published demo and select **Personalize this invite**. To test locally, run `python3 -m http.server 8000` in this directory and visit `http://localhost:8000/`.
-2. Enter the event details and both time-zone offsets. For example, `2027-04-17T19:00-04:00` is 7 p.m. in a location observing UTC−04:00.
-3. Create and publish a Google Form or comparable web form with the RSVP fields you want. Paste its respondent link into the editor. Responses are stored with your form provider, where you can view them or export them to a spreadsheet.
-4. Create the guest link and open it in a private browser window. Test the RSVP, map, and calendar before sharing. Save the edit link if you expect to update the event. After editing, send the new guest link.
-5. Share the guest link by text or email. The link contains the event details. Anyone with the link can read them. An optional photo must be a public HTTPS image URL, and a playlist opens at its provider.
+2. Enter the name, event date, start time and venue. The editor uses this device’s time zone by default. For a venue elsewhere, choose the venue's UTC offset on the event date.
+3. Optionally add a published RSVP form, dress code, photo, playlist, or wishlist under **Optional details, RSVP and photos**. RSVP responses are stored by your form provider.
+4. Select **Create guest link**. Open the guest preview before sharing. Copy the guest link, use WhatsApp, or use the device share menu when available.
+5. Save the edit link to change event details later. Send the new guest link after making changes. Anyone with the guest link can read the details.
 
 The sample's RSVP and music demonstrate the guest experience. The sample RSVP collects no responses. Personalized invitations link out to the host's event-specific form and playlist.
 
