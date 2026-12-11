@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#40121f">
+<title>After Hours · Kynoraa</title>
+<style>
+:root{--ink:#40121f;--wine:#591a2c;--gold:#edcb8d;--paper:#f8eddd;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);text-align:center}
+button,input,textarea{font:inherit}a,button{touch-action:manipulation}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #b26443;outline-offset:5px}
+.cover,.hero,.count{background:radial-gradient(ellipse at 50% 15%,#73273b 0%,#431323 55%,#280d16 100%);color:var(--paper)}
+.cover{min-height:100svh;display:grid;place-items:center;padding:4rem 1.25rem;position:relative;isolation:isolate}
+.cover:before{content:"";position:absolute;inset:14px;border:1px solid #edcb8d55;pointer-events:none;z-index:-1}
+.lettering{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:650;color:var(--gold)}
+.cover h1,.hero h1,h2{font:normal clamp(2.5rem,8vw,5.3rem)/1.02 var(--serif);margin:.25em 0;overflow-wrap:anywhere}
+.cover h1 em,.hero h1 em{font-weight:normal;color:var(--gold)}
+.envelope{position:relative;isolation:isolate;display:block;width:min(350px,77vw);aspect-ratio:1.53;margin:2.4rem auto 1rem;border:1px solid #e0a07988;border-radius:4px;background:linear-gradient(155deg,#7c3144,#430e20);box-shadow:0 20px 50px #1e050b99;perspective:800px}
+.envelope:before,.envelope:after{content:"";position:absolute;inset:0;z-index:-1}
+.envelope:before{background:linear-gradient(30deg,#9c4c5b,#5a1729);clip-path:polygon(0 16%,50% 66%,100% 16%,100% 100%,0 100%)}
+.envelope:after{background:linear-gradient(140deg,#a8475b,#6c2134);clip-path:polygon(0 0,100% 0,50% 68%);transform-origin:top;transition:transform .5s ease}
+.envelope.open:after{transform:rotateX(160deg)}.envelope.open .seal{opacity:0}.seal{transition:opacity .25s;display:grid;place-items:center;position:absolute;top:59%;left:50%;transform:translate(-50%,-50%);width:58px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe6a7,#d0a760 62%,#9f7134);color:#4c2018;border:3px double #9a6932;font:italic 1.9rem var(--serif);box-shadow:0 4px 8px #260b13aa}
+.light-link{display:inline-block;color:var(--gold);background:none;border:none;text-decoration:underline;text-underline-offset:4px;padding:.6rem}
+.cover a{position:absolute;bottom:1.2rem;right:1.3rem;font-size:.8rem}
+.hero{padding:clamp(4rem,11vw,8rem) 1rem 4.5rem}
+.hero h1{font-size:clamp(3rem,11vw,7rem)}.star{font-size:2rem;color:var(--gold);margin:1rem}
+.hero .intro,.body-copy{max-width:35rem;margin:1rem auto 1.8rem;line-height:1.65;overflow-wrap:anywhere}
+.hero-photo{display:block;width:min(270px,80%);aspect-ratio:4/5;object-fit:cover;margin:1.5rem auto;border:1px solid var(--gold);border-radius:50% 50% 2px 2px;padding:6px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;margin:1rem auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1.15rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:2px;text-decoration:none;font-weight:650;font-size:.88rem}
+.btn:hover{filter:brightness(1.15)}.hero .btn{background:var(--gold);border-color:var(--gold);color:#35101a}.hero .secondary{background:transparent;color:var(--gold)}
+section{padding:3.7rem 1rem}section h2{font-size:clamp(2.2rem,6vw,3.6rem)}main>.details{max-width:65rem;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem auto 1rem}.card{border:1px solid #b5957580;padding:1.4rem .8rem;overflow-wrap:anywhere}.card h3{font:normal 1.5rem var(--serif);margin:.2rem 0}.card p{margin:.6rem auto;line-height:1.6}
+.count{padding-block:3rem}.digits{display:flex;justify-content:center;gap:clamp(.45rem,4vw,2.2rem);font-variant-numeric:tabular-nums}.digits span{min-width:3rem;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em}.digits strong{display:block;font:normal clamp(1.8rem,6vw,3.5rem) var(--serif);color:var(--gold)}
+footer{padding:1.25rem;border-top:1px solid #b5957580;font-size:.82rem}
+.studio{max-width:720px;padding:2rem 1.25rem;margin:auto}.studio h1{font:normal 3rem var(--serif);margin:.3em}.studio form{text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem auto}.studio label{display:grid;align-content:start;gap:.35rem;font-weight:650;font-size:.85rem}.studio input,.studio textarea{min-width:0;width:100%;padding:.65rem;border:1px solid #aa8875;border-radius:3px;background:#fffaf2;color:var(--ink)}.studio textarea{resize:vertical}.wide{grid-column:1/-1}.hint{font-weight:400;color:#553c3c;font-size:.82rem;line-height:1.55}.studio output{display:block;margin-top:1rem}.result{padding:1rem;border:1px solid #aa8875}.result input{margin-top:.4rem}
+@media(max-width:550px){.grid,.studio form{grid-template-columns:1fr}.cover a{position:static;display:inline-block;margin-top:.8rem}.hero{padding-top:3.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.envelope:after,.seal{transition:none}}
+</style>
+</head>
+<body>
+<div id="cover" class="cover">
+  <div>
+    <div class="lettering">You are cordially invited</div>
+    <h1>An evening <em>after hours</em></h1>
+    <button id="envelope" class="envelope" type="button" aria-label="Open invitation"><span class="seal" aria-hidden="true">K</span></button>
+    <button id="open-text" class="light-link" type="button">Open invitation</button>
+    <a class="light-link demo-only" href="?edit=1">Personalize this invite</a>
+  </div>
+</div>
+<main id="invite" hidden>
+  <header class="hero">
+    <div class="lettering">A birthday celebration</div>
+    <div class="star" aria-hidden="true">✦</div>
+    <h1 id="headline" tabindex="-1"></h1>
+    <img id="photo" class="hero-photo" alt="" referrerpolicy="no-referrer" hidden>
+    <p id="intro" class="intro"></p>
+    <div class="actions">
+      <a class="btn" href="#rsvp">RSVP</a>
+      <a class="btn secondary" id="music-link" hidden target="_blank" rel="noopener noreferrer">Open playlist</a>
+      <button class="btn secondary" id="music-demo" type="button" hidden>Play music</button>
+    </div>
+    <div id="audio-status" role="status"></div>
+  </header>
+  <section class="details" aria-labelledby="details-title">
+    <h2 id="details-title">The evening</h2>
+    <div class="grid">
+      <div class="card"><h3>When</h3><p id="when"></p></div>
+      <div class="card"><h3>Where</h3><p><strong id="venue"></strong><br><span id="address"></span></p></div>
+      <div class="card" id="attire-card"><h3>Dress code</h3><p id="attire"></p></div>
+    </div>
+    <div class="actions">
+      <a class="btn" id="maps" rel="noopener noreferrer" target="_blank">Get directions</a>
+      <a class="btn" id="google" rel="noopener noreferrer" target="_blank">Google Calendar</a>
+      <button class="btn" id="ics" type="button">Download calendar invite</button>
+      <a class="btn" id="gifts" hidden rel="noopener noreferrer" target="_blank">Gift wishlist</a>
+    </div>
+    <p id="notes" class="body-copy"></p>
+  </section>
+  <section class="count" aria-labelledby="count-title">
+    <h2 id="count-title">Until we celebrate</h2>
+    <div class="digits" id="digits">
+      <span><strong id="days">00</strong>Days</span>
+      <span><strong id="hours">00</strong>Hours</span>
+      <span><strong id="minutes">00</strong>Minutes</span>
+      <span><strong id="seconds">00</strong>Seconds</span>
+    </div>
+    <p id="elapsed" hidden>The celebration is underway or has passed.</p>
+  </section>
+  <section id="rsvp" aria-labelledby="rsvp-title">
+    <h2 id="rsvp-title">Will you join us?</h2>
+    <p id="deadline"></p>
+    <p class="hint" id="rsvp-hint" hidden></p>
+    <a class="btn" id="reply" hidden rel="noopener noreferrer" target="_blank">Reply to the host</a>
+    <button class="btn" id="sample-reply" hidden type="button">Try a sample RSVP</button>
+  </section>
+  <footer>Invitation design by Kynoraa <a class="demo-only" href="?edit=1">· Personalize</a></footer>
+</main>
+<dialog id="sample-dialog">
+  <form method="dialog">
+    <h2>Sample RSVP</h2>
+    <p>Try the guest flow. This preview does not send or store a response.</p>
+    <label for="attendance">Will you attend?</label>
+    <select id="attendance" required><option value="">Choose a response</option><option>Joyfully accepts</option><option>Regretfully declines</option></select>
+    <div class="actions"><button class="btn" value="submitted">Preview reply</button><button class="btn" formnovalidate value="cancel">Close</button></div>
+  </form>
+</dialog>
+<main class="studio" id="studio" hidden>
+  <a href="./">← View sample invitation</a>
+  <h1>Personalize your invitation</h1>
+  <p>Add your celebration details and create a link to share with guests.</p>
+  <form id="editor">
+    <label>Guest of honor <input name="name" required maxlength="70"></label>
+    <label>Milestone or occasion <input name="occasion" required maxlength="75"></label>
+    <label>Start, including UTC offset <input name="start" required type="text" maxlength="25" placeholder="2027-04-17T19:00-04:00"></label>
+    <label>End, including UTC offset <input name="end" required type="text" maxlength="25" placeholder="2027-04-17T23:00-04:00"></label>
+    <p class="hint wide">Use YYYY-MM-DDTHH:MM±HH:MM. For example, New York uses −04:00 during daylight saving time. Enter an ASCII hyphen in the field.</p>
+    <label>Venue <input name="venue" required maxlength="100"></label>
+    <label>Address <input name="address" required maxlength="180"></label>
+    <label>Dress code <input name="attire" maxlength="150"></label>
+    <label>RSVP deadline <input name="deadline" type="date"></label>
+    <label class="wide">Published RSVP form URL <input name="rsvp" type="url" maxlength="400" required placeholder="https://forms.gle/…"><span class="hint">Use your own Google Form or another hosted form. Track replies in that service. Test the guest link in a private browser window.</span></label>
+    <label>Playlist URL <input name="music" type="url" maxlength="400"></label>
+    <label>Wishlist URL <input name="gifts" type="url" maxlength="400"></label>
+    <label class="wide">Public photo URL <input name="photo" type="url" maxlength="400"></label>
+    <label class="wide">Invitation message <textarea name="intro" rows="3" maxlength="350"></textarea></label>
+    <label class="wide">Guest notes <textarea name="notes" rows="3" maxlength="350"></textarea></label>
+    <p class="hint wide">Anyone with your guest link can read the event details. Put guest contact details and responses in your RSVP provider. Save your edit link somewhere you can find it again.</p>
+    <button class="btn wide" type="submit">Create guest link</button>
+  </form>
+  <p id="edit-error" role="alert"></p>
+  <div id="result" class="result" hidden>
+    <label for="guest-url">Guest link</label><input id="guest-url" readonly>
+    <div class="actions"><button id="copy" type="button" class="btn">Copy guest link</button><a id="preview" class="btn" target="_blank" rel="noopener">Open guest preview</a><a id="edit-url" class="btn">Reopen these edits</a></div>
+    <output id="status"></output>
+  </div>
+</main>
+<script>
+'use strict';
+const sample = {
+  name: 'Amelia', occasion: 'A toast to 40', start: '2027-04-17T19:00-04:00', end: '2027-04-17T23:00-04:00',
+  venue: 'The Juniper Room', address: 'New York, NY · Sample event', attire: 'Cocktail attire. Burgundy accents welcome.',
+  deadline: '2027-04-03', rsvp: '', music: '', gifts: '', photo: '',
+  intro: 'An evening of candlelight, good company, and one more reason to raise a glass.',
+  notes: 'Dinner, a birthday toast, and dancing to follow.'
+};
+const byId = id => document.getElementById(id);
+const editing = new URLSearchParams(location.search).get('edit') === '1';
+const hash = location.hash;
+const limits = {name:70,occasion:75,start:25,end:25,venue:100,address:180,attire:150,deadline:10,rsvp:400,music:400,gifts:400,photo:400,intro:350,notes:350};
+const urlKeys = ['rsvp', 'music', 'gifts', 'photo'];
+
+function validDate(value) {
+  const pattern = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  if (!pattern.test(value)) return false;
+  const date = new Date(value + 'T12:00:00Z');
+  return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value;
+}
+function validTime(value) {
+  return /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d[+-](0\d|1[0-4]):[0-5]\d$/.test(value)
+    && validDate(value.slice(0, 10)) && Number.isFinite(Date.parse(value));
+}
+function validate(data) {
+  if (!data || typeof data !== 'object') throw Error('The invitation details could not be read.');
+  const clean = {};
+  for (const [key, limit] of Object.entries(limits)) {
+    if (typeof data[key] !== 'string' || data[key].length > limit) throw Error('An invitation field is missing or too long.');
+    clean[key] = data[key].trim();
+  }
+  if (!['name','occasion','venue','address','rsvp'].every(key => clean[key])) throw Error('Complete all required fields.');
+  if (!validTime(clean.start) || !validTime(clean.end) || Date.parse(clean.end) <= Date.parse(clean.start)) {
+    throw Error('Enter valid start and end times with UTC offsets. The end must be after the start.');
+  }
+  if (clean.deadline && (!validDate(clean.deadline) || clean.deadline > clean.start.slice(0, 10))) {
+    throw Error('The RSVP deadline must be a valid date on or before the event.');
+  }
+  for (const key of urlKeys) {
+    if (!clean[key]) continue;
+    let url;
+    try { url = new URL(clean[key]); } catch { throw Error('Use a complete HTTPS address for ' + key + '.'); }
+    if (url.protocol !== 'https:' || url.username || url.password) throw Error('Use a public HTTPS address for ' + key + '.');
+    clean[key] = url.href;
+    if (clean[key].length > limits[key]) throw Error('The address for ' + key + ' is too long.');
+  }
+  return clean;
+}
+function encode(data) {
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decode(value) {
+  if (value.length > 12000 || !/^[A-Za-z0-9_-]+$/.test(value)) throw Error('Invalid invitation link.');
+  const bytes = Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0));
+  return validate(JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes)));
+}
+function displayDate(value) {
+  return new Intl.DateTimeFormat('en-US',{dateStyle:'full',timeZone:'UTC'}).format(new Date(value + 'T12:00Z'));
+}
+function displayTime(value) {
+  const time = new Intl.DateTimeFormat('en-US',{timeStyle:'short',timeZone:'UTC'}).format(new Date(value.slice(0,16) + 'Z'));
+  return time + ' (UTC' + value.slice(16) + ')';
+}
+function icalTime(value) {
+  return new Date(value).toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+}
+function icalText(value) {
+  return value.replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/[,;]/g, '\\$&');
+}
+function foldCalendarLine(line) {
+  let result = '', width = 0;
+  const encoder = new TextEncoder();
+  for (const char of line) {
+    const length = encoder.encode(char).length;
+    if (width + length > 75) { result += '\r\n '; width = 1; }
+    result += char;
+    width += length;
+  }
+  return result;
+}
+function setupEditor(data) {
+  byId('cover').hidden = true;
+  byId('studio').hidden = false;
+  const editor = byId('editor');
+  for (const key of Object.keys(limits)) editor.elements.namedItem(key).value = data[key];
+  editor.addEventListener('input', () => { byId('result').hidden = true; byId('edit-error').textContent = ''; });
+  editor.addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+      const config = validate(Object.fromEntries(new FormData(editor)));
+      const fragment = '#invite=' + encode(config);
+      const guest = new URL(location.href);
+      guest.search = '';
+      guest.hash = fragment;
+      byId('guest-url').value = guest.href;
+      byId('preview').href = guest.href;
+      byId('edit-url').href = '?edit=1' + fragment;
+      history.replaceState(null, '', '?edit=1' + fragment);
+      byId('result').hidden = false;
+      byId('edit-error').textContent = '';
+      byId('status').textContent = '';
+      byId('guest-url').focus();
+    } catch (error) {
+      byId('result').hidden = true;
+      byId('edit-error').textContent = error.message;
+    }
+  });
+  byId('copy').addEventListener('click', async () => {
+    const input = byId('guest-url');
+    try {
+      await navigator.clipboard.writeText(input.value);
+      byId('status').textContent = 'Guest link copied.';
+    } catch {
+      input.select();
+      byId('status').textContent = 'Copy the selected guest link.';
+    }
+  });
+}
+function setupGuest(data, demo) {
+  const title = data.name + ' · ' + data.occasion;
+  document.title = title + ' | Kynoraa';
+  const headline = byId('headline');
+  const occasion = document.createElement('em');
+  occasion.textContent = data.occasion;
+  headline.replaceChildren(data.name, document.createElement('br'), occasion);
+  for (const key of ['intro','venue','address','attire','notes']) {
+    byId(key).textContent = data[key];
+    if (['intro','notes'].includes(key)) byId(key).hidden = !data[key];
+  }
+  byId('when').textContent = displayDate(data.start.slice(0,10)) + ' · ' + displayTime(data.start);
+  byId('attire-card').hidden = !data.attire;
+  byId('deadline').textContent = data.deadline ? 'Please reply by ' + displayDate(data.deadline) + '.' : '';
+  for (const id of ['reply','music-link','gifts']) {
+    const key = {reply:'rsvp','music-link':'music',gifts:'gifts'}[id];
+    if (data[key]) { byId(id).href = data[key]; byId(id).hidden = false; }
+  }
+  if (data.photo) {
+    byId('photo').addEventListener('error', () => { byId('photo').hidden = true; });
+    byId('photo').alt = 'Celebration photo for ' + data.name;
+    byId('photo').hidden = false;
+    byId('photo').src = data.photo;
+  }
+  if (!demo) document.querySelectorAll('.demo-only').forEach(el => { el.hidden = true; });
+  const place = data.venue + ', ' + data.address;
+  const dates = icalTime(data.start) + '/' + icalTime(data.end);
+  byId('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(demo ? 'New York, NY' : place);
+  byId('google').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({action:'TEMPLATE',text:title,dates,location:place,details:data.intro});
+  byId('ics').addEventListener('click', () => {
+    const uid = encode({title, dates, place}) + '@kynoraa-invitation';
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kynoraa//After Hours//EN',
+      'BEGIN:VEVENT','UID:' + uid,'DTSTAMP:' + icalTime(Date.now()),'DTSTART:' + icalTime(data.start),'DTEND:' + icalTime(data.end),
+      'SUMMARY:' + icalText(title),'LOCATION:' + icalText(place),'DESCRIPTION:' + icalText(data.intro),'END:VEVENT','END:VCALENDAR'];
+    const href = URL.createObjectURL(new Blob([lines.map(foldCalendarLine).join('\r\n') + '\r\n'], {type:'text/calendar;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = 'kynoraa-birthday.ics';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  });
+  function tick() {
+    const remaining = Math.max(0, Math.ceil((Date.parse(data.start) - Date.now()) / 1000));
+    [86400,3600,60,1].forEach((unit,index) => {
+      const value = Math.floor(remaining / unit) % [Infinity,24,60,60][index];
+      byId(['days','hours','minutes','seconds'][index]).textContent = String(value).padStart(2, '0');
+    });
+    byId('digits').hidden = !remaining;
+    byId('elapsed').hidden = !!remaining;
+    return remaining;
+  }
+  function reveal() {
+    if (byId('envelope').classList.contains('open')) return;
+    byId('envelope').classList.add('open');
+    setTimeout(() => {
+      byId('cover').hidden = true;
+      byId('invite').hidden = false;
+      window.scrollTo(0, 0);
+      headline.focus({preventScroll:true});
+      if (tick()) {
+        const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 1000);
+      }
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500);
+  }
+  byId('envelope').addEventListener('click', reveal);
+  byId('open-text').addEventListener('click', reveal);
+  if (demo) {
+    byId('rsvp-hint').hidden = false;
+    byId('rsvp-hint').textContent = 'Sample event · No guest replies are collected.';
+    byId('sample-reply').hidden = false;
+    const dialog = byId('sample-dialog');
+    byId('sample-reply').addEventListener('click', () => {
+      dialog.returnValue = '';
+      byId('attendance').value = '';
+      dialog.showModal();
+    });
+    dialog.addEventListener('close', () => {
+      if (dialog.returnValue === 'submitted') byId('rsvp-hint').textContent = 'Sample reply complete. No response was sent.';
+    });
+    setupMusic();
+  }
+}
+function setupMusic() {
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  if (!AudioEngine) return;
+  const button = byId('music-demo');
+  button.hidden = false;
+  let audio = null;
+  button.addEventListener('click', async () => {
+    if (audio) {
+      const active = audio;
+      audio = null;
+      button.textContent = 'Play music';
+      await active.close();
+      return;
+    }
+    const tune = new AudioEngine();
+    audio = tune;
+    try {
+      await tune.resume();
+      if (audio !== tune) return;
+      button.textContent = 'Stop music';
+      const notes = [57,64,69,72, 55,62,67,71, 53,60,65,69, 52,59,64,68, 57,64,69,76, 55,62,67,71, 53,60,65,72, 52,59,64,57];
+      const start = tune.currentTime + 0.05;
+      notes.forEach((note,index) => {
+        const time = start + index * .34;
+        const tone = tune.createOscillator();
+        const volume = tune.createGain();
+        tone.type = 'sine';
+        tone.frequency.value = 440 * 2 ** ((note - 69) / 12);
+        volume.gain.setValueAtTime(.0001, time);
+        volume.gain.exponentialRampToValueAtTime(.16, time + .035);
+        volume.gain.exponentialRampToValueAtTime(.0001, time + 1.1);
+        tone.connect(volume).connect(tune.destination);
+        if (index === notes.length - 1) tone.onended = () => {
+          if (audio === tune) { audio = null; button.textContent = 'Play music'; void tune.close(); }
+        };
+        tone.start(time);
+        tone.stop(time + 1.15);
+      });
+    } catch {
+      if (audio === tune) {
+        audio = null;
+        button.textContent = 'Play music';
+        byId('audio-status').textContent = 'Music could not play in this browser.';
+        if (tune.state !== 'closed') void tune.close();
+      }
+    }
+  });
+}
+let data = sample;
+let error = null;
+if (hash.startsWith('#invite=')) {
+  try { data = decode(hash.slice(8)); } catch { error = 'This invitation link is incomplete or invalid. Ask the host for a fresh link.'; }
+}
+if (editing) {
+  setupEditor(data);
+  if (error) byId('edit-error').textContent = error;
+} else if (error) {
+  byId('cover').querySelector('div').textContent = error;
+} else {
+  setupGuest(data, data === sample);
+}
+</script>
+</body>
+</html>
